@@ -15,33 +15,39 @@ the "Training" section of `docs/dials.md`.
 | `src/training/feedback.json` | `comments` (status `open` → `working` → `done`) and `distilled` (already folded in) |
 | `npm run tuner:listen` / `tuner:done` | The agent's side of live review (`src/tuner/cli.mjs`) |
 | `.agents/skills/mast-design/SKILL.md` | The distilled taste: what agents read before building a page |
+| `reference/approved/` | Screenshots of kept sections + `index.md`, made by `npm run tuner:snap` |
+| `src/tuner/brands.ts` + `--brand-aesthetic` in `tokens.css` | The brand aesthetic in force and its rules |
 
 ## 1. Generate a batch
 
-1. Read `.agents/skills/mast-design/SKILL.md`, then `feedback.json`
+1. Read `.agents/skills/mast-design/SKILL.md`, `reference/approved/index.md`
+   (and look at its screenshots) if it exists, then `feedback.json`
    (both lists), then the existing pages, so the batch builds on what was
    kept, retries what needed refining, and skips what was avoided.
-2. Write 3–6 pages named `batch-NN-<topic>.astro`, NN one above the
-   highest batch so far. Pick topics that pull layouts in different
-   directions: a product launch, a nonprofit, a portfolio, a restaurant,
-   a service business, a long-form story. Write real, specific copy;
-   placeholder text hides whether a layout works.
-3. Build every page from three things only:
-   - **recipes** in `src/components/recipes/`, with their `choices` prop
-     to vary composition, alignment, and whitespace per section;
-   - **bespoke sections** from `Section`/`Row`/`Col`/`Spacer`/`Divider`
-     and Mast classes, for patterns no recipe covers. Mark the
-     `<Section>` with `data-recipe="bespoke"` and a short
-     `data-variant` (`stats-row`, `numbered-steps`) so comments can name
-     them;
+2. Read `--brand-aesthetic` in `src/styles/tokens.css`. If it names an
+   aesthetic, follow its rules in `src/tuner/brands.ts` (colour
+   proportion, type personality, button logic, layout feel). If it's
+   `none`, say so and build neutrally.
+3. Write **1–2 pages** named `batch-NN-<topic>.astro`, NN one above the
+   highest batch so far. The tuner shows only the latest batch, so small
+   rounds keep review fast. Use the client's real content when the project
+   has it; otherwise pick a topic that fits the brand aesthetic. Write
+   real, specific copy; placeholder text hides whether a layout works.
+4. Build every page from the primitives:
+   - **bespoke sections** from `Section`/`Row`/`Col`/`Spacer`/`Divider`,
+     the spacing rules (`--gap-*`) and Mast classes. Mark each
+     `<Section>` with `data-recipe="bespoke"` and a short `data-variant`
+     (`stats-row`, `numbered-steps`) so comments can name them;
+   - **recipes** in `src/components/recipes/` are optional, when one
+     fits as is;
    - images in `public/images/` (`/images/postN.webp`).
-4. Vary deliberately. Within a page, mix rhythms (dense next to airy,
+5. Vary deliberately. Within a page, mix rhythms (dense next to airy,
    alt backgrounds alternating, one editorial moment among standard
    ones). Across the batch, try the open questions from the feedback
    two different ways.
-5. Copy the header comment from `batch-01-product.astro` so each page
+6. Copy the header comment from `batch-01-product.astro` so each page
    says what it is. Run `npm run check`.
-6. Restart the dev server if it's running (new routes are injected at
+7. Restart the dev server if it's running (new routes are injected at
    startup), then tell the developer the batch is ready under Training
    in `/tuner` and what it explores.
 
@@ -91,7 +97,11 @@ comments to distill; distill when asked.
    or Expression, not the skill: say so instead of writing a rule.
 5. Move the distilled comments from `comments` to `distilled` in
    `feedback.json`.
-6. Show the developer the diff of the skill and a one-paragraph summary
+6. With the dev server running, run `npm run tuner:snap`. It saves
+   desktop and mobile screenshots of every "keep" section to
+   `reference/approved/` with an `index.md`. Make sure `mast-design`
+   still points there.
+7. Show the developer the diff of the skill and a one-paragraph summary
    of what changed. They review it like code.
 
 ## Pages that aren't needed any more

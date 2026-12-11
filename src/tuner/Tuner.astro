@@ -35,7 +35,18 @@ type PhaseId = "details" | "brand" | "expression" | "training";
  */
 const SHOW_EXPRESSION = false;
 
-const training = trainingPages();
+const allTraining = trainingPages();
+
+/**
+ * Show only the latest batch on the Training canvas (1–2 pages per
+ * round). Flip to true to see every batch.
+ */
+const SHOW_ALL_BATCHES = false;
+const batchOf = (n: string) => Number(/^batch-(\d+)/.exec(n)?.[1] ?? 0);
+const latestBatch = Math.max(0, ...allTraining.map(batchOf));
+const training = SHOW_ALL_BATCHES
+  ? allTraining
+  : allTraining.filter((n) => batchOf(n) === latestBatch);
 
 const allPhases: {
   id: PhaseId;
@@ -129,7 +140,7 @@ function withCurrent(options: { label: string; value: string }[], value = "") {
 const nextBatch = String(
   Math.max(
     0,
-    ...training.map((n) => Number(/^batch-(\d+)/.exec(n)?.[1] ?? 0)),
+    ...allTraining.map(batchOf),
   ) + 1,
 ).padStart(2, "0");
 
@@ -609,10 +620,11 @@ const data = {
                     <h2 class="h6 tuner_group-title">1. Generate</h2>
                     <div class="tuner_step">
                       <p>
-                        Ask your agent for a batch of pages built only from the
-                        recipes and layout primitives, mixing section designs.{" "}
-                        {training.length} page
-                        {training.length === 1 ? "" : "s"} so far.
+                        Ask your agent for 1–2 pages built from your
+                        primitives, following the brand aesthetic you picked.
+                        Showing batch {latestBatch} ({training.length} page
+                        {training.length === 1 ? "" : "s"}); older batches stay
+                        in src/training/pages/.
                       </p>
                       <button
                         type="button"
@@ -699,7 +711,9 @@ const data = {
                         Ask your agent to fold the comments into
                         .agents/skills/mast-design/SKILL.md, the layout guide
                         every agent on this project reads before building a
-                        page.
+                        page. The agent then runs npm run tuner:snap, which
+                        saves screenshots of every section you kept to
+                        reference/approved/, so the rules come with pictures.
                       </p>
                       <button
                         type="button"

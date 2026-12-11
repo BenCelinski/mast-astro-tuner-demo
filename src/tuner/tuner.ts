@@ -893,13 +893,18 @@ function init({
   }
   window.setInterval(refreshFeedback, 2000);
 
+  const brandId = tokenState["--brand-aesthetic"];
   const PROMPTS = {
     live: () =>
       "Use the mast-train skill to review live: run `npm run tuner:listen` in the background, apply each comment it prints to its training page, mark it with `npm run tuner:done`, and listen again until I say stop.",
     generate: () =>
-      `Use the mast-train skill to generate training batch ${nextBatch}: new pages in src/training/pages/ named batch-${nextBatch}-<topic>.astro, built only from the recipes in src/components/recipes/ and the layout primitives. First read .agents/skills/mast-design/SKILL.md and src/training/feedback.json, so the batch explores what's still open and avoids what's marked avoid.`,
+      `Use the mast-train skill to generate training batch ${nextBatch}: 1–2 new pages in src/training/pages/ named batch-${nextBatch}-<topic>.astro. Build them from the primitives (tokens, Section/Row/Col, Mast classes); recipes in src/components/recipes/ are optional, bespoke sections are welcome. ${
+        brandId && brandId !== "none"
+          ? `The brand aesthetic is ${brandId}: follow its rules in src/tuner/brands.ts.`
+          : "No brand aesthetic is set yet (--brand-aesthetic in tokens.css)."
+      } First read .agents/skills/mast-design/SKILL.md, reference/approved/index.md if it exists, and src/training/feedback.json, so the batch explores what's still open and avoids what's marked avoid.`,
     distill: () =>
-      `Use the mast-train skill to distill src/training/feedback.json (${comments.length} comment${comments.length === 1 ? "" : "s"}) into .agents/skills/mast-design/SKILL.md. Generalize each comment into a rule with its reason, merge it with what's already there, and show me the diff.`,
+      `Use the mast-train skill to distill src/training/feedback.json (${comments.length} comment${comments.length === 1 ? "" : "s"}) into .agents/skills/mast-design/SKILL.md. Generalize each comment into a rule with its reason, merge it with what's already there, then run \`npm run tuner:snap\` so the kept sections are saved as screenshots in reference/approved/, and show me the diff.`,
   };
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     "[data-copy-prompt]",

@@ -12,6 +12,18 @@ description: This project's layout taste — how to compose pages and sections f
 How to build is in `mast-build` (classes, components, tokens). This file
 is about **what to build**: which sections, in what order, arranged how.
 
+## Before you start
+
+- **Look at the approved sections.** If `reference/approved/index.md`
+  exists, open it and the screenshots it links: they are sections the
+  developer kept, with the reason. Match their feel before inventing.
+- **Follow the brand aesthetic.** `--brand-aesthetic` in
+  `src/styles/tokens.css` names the archetype in force; its rules are in
+  `src/tuner/brands.ts`. They decide colour proportion, type personality
+  and button logic. One aesthetic per site, never a blend.
+- **Spacing comes from the rules.** Use the `--gap-*` and `--space-*`
+  tokens, `Spacer`, and `u-m*` utilities; never a raw spacing value.
+
 ## Start from the dials
 
 Read `getChoices()` and the token dials in `src/dials.ts` before
