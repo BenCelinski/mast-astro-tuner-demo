@@ -27,9 +27,16 @@ import "./tuner.css";
 
 type PhaseId = "details" | "expression" | "training";
 
+/**
+ * Show the Expression phase (the dials in src/dials.ts)? Off: the tab is
+ * hidden, but the dials' saved values still apply to the pages. Flip to
+ * true to bring the tab back. Nothing else is removed.
+ */
+const SHOW_EXPRESSION = false;
+
 const training = trainingPages();
 
-const phases: {
+const allPhases: {
   id: PhaseId;
   label: string;
   intro: string;
@@ -72,6 +79,10 @@ const phases: {
     pages: training.map((name) => ({ label: name, path: `/training/${name}` })),
   },
 ];
+
+const phases = allPhases.filter(
+  (p) => SHOW_EXPRESSION || p.id !== "expression",
+);
 
 const tokens = readTokens(readFileSync(TOKENS_FILE, "utf8"));
 const palette = Object.keys(tokens).filter((t) => t.startsWith("--color-"));
@@ -407,6 +418,7 @@ const data = {
                             step: c.step,
                             unit: c.type === "length" ? c.unit : "",
                           };
+                      const isPx = c.type === "px";
                       return (
                         <div
                           class="tuner_dial"
@@ -414,6 +426,7 @@ const data = {
                           data-tokens={list.join(",")}
                           data-unit={range.unit}
                           data-full={isRadius ? c.full : undefined}
+                          data-scale={isPx ? "16" : undefined}
                         >
                           <div class="tuner_dial-head">
                             <label for={id}>{c.label}</label>
@@ -430,7 +443,7 @@ const data = {
                           {isRadius && (
                             <label class="tuner_link">
                               <input type="checkbox" data-linked />
-                              <span>Follow Softness (Expression)</span>
+                              <span>Follow Softness dial</span>
                             </label>
                           )}
                         </div>

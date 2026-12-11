@@ -38,7 +38,7 @@ export type DetailControl =
       type: "length";
       token: string | string[];
       label: string;
-      unit: "px" | "rem" | "em";
+      unit: "px" | "rem" | "em" | "vw";
       min: number;
       max: number;
       step: number;
@@ -57,6 +57,18 @@ export type DetailControl =
    * (`calc(<full> * var(--dial-softness))`) or is fixed.
    */
   | { type: "radius"; token: string; label: string; full: string }
+  /**
+   * A unitless rem number (a fluid min/max pair, --fluid-max) shown and
+   * dragged in px. Stored as px / 16, so tokens.css keeps its format.
+   */
+  | {
+      type: "px";
+      token: string | string[];
+      label: string;
+      min: number;
+      max: number;
+      step: number;
+    }
   /** A choice dial from src/dials.ts that belongs to this phase. */
   | { type: "dial"; name: string };
 
@@ -82,13 +94,13 @@ export const FONT_STACKS = [
 
 export const details: DetailGroup[] = [
   {
-    group: "Palette",
+    group: "Colours: palette",
     controls: [{ type: "palette", label: "Palette" }],
     beyond:
       "Gradients, tints, or a color that only some sections use are better as tokens your agent adds to tokens.css.",
   },
   {
-    group: "Theme colors",
+    group: "Colours: roles",
     controls: [
       { type: "pair", token: "--theme-background", label: "Background" },
       { type: "pair", token: "--theme-text", label: "Text" },
@@ -100,7 +112,7 @@ export const details: DetailGroup[] = [
       "Components color themselves from these roles, so a palette change shows up everywhere. A new role (a success color, a second accent) is a token for your agent to add.",
   },
   {
-    group: "Typography",
+    group: "Typography: fonts & weights",
     controls: [
       { type: "font", token: "--font-heading", label: "Heading font" },
       { type: "font", token: "--font-body", label: "Body font" },
@@ -129,10 +141,294 @@ export const details: DetailGroup[] = [
       },
     ],
     beyond:
-      "Sizes and levels live in Expression. A new webfont, or weights the font files don't include yet, means adding the files: ask your agent.",
+      "Sizes are in the next group. A new webfont, or weights the font files don't include yet, means adding the files: ask your agent.",
   },
   {
-    group: "Buttons",
+    group: "Typography: sizes",
+    controls: [
+      {
+        type: "px",
+        token: "--h1-size-min",
+        label: "H1, mobile (320px)",
+        min: 24,
+        max: 120,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h1-size-max",
+        label: "H1, desktop (1440px)",
+        min: 24,
+        max: 120,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h2-size-min",
+        label: "H2, mobile (320px)",
+        min: 20,
+        max: 96,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h2-size-max",
+        label: "H2, desktop (1440px)",
+        min: 20,
+        max: 96,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h3-size-min",
+        label: "H3, mobile (320px)",
+        min: 16,
+        max: 64,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h3-size-max",
+        label: "H3, desktop (1440px)",
+        min: 16,
+        max: 64,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h4-size-min",
+        label: "H4, mobile (320px)",
+        min: 14,
+        max: 48,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h4-size-max",
+        label: "H4, desktop (1440px)",
+        min: 14,
+        max: 48,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h5-size-min",
+        label: "H5, mobile (320px)",
+        min: 12,
+        max: 36,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h5-size-max",
+        label: "H5, desktop (1440px)",
+        min: 12,
+        max: 36,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h6-size-min",
+        label: "H6, mobile (320px)",
+        min: 10,
+        max: 28,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--h6-size-max",
+        label: "H6, desktop (1440px)",
+        min: 10,
+        max: 28,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-xl-size-min",
+        label: "Text XL, mobile (320px)",
+        min: 14,
+        max: 32,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-xl-size-max",
+        label: "Text XL, desktop (1440px)",
+        min: 14,
+        max: 32,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-lg-size-min",
+        label: "Text LG, mobile (320px)",
+        min: 13,
+        max: 28,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-lg-size-max",
+        label: "Text LG, desktop (1440px)",
+        min: 13,
+        max: 28,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-size-min",
+        label: "Text, mobile (320px)",
+        min: 12,
+        max: 24,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-size-max",
+        label: "Text, desktop (1440px)",
+        min: 12,
+        max: 24,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-sm-size-min",
+        label: "Text SM, mobile (320px)",
+        min: 10,
+        max: 20,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--paragraph-sm-size-max",
+        label: "Text SM, desktop (1440px)",
+        min: 10,
+        max: 20,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--eyebrow-size-min",
+        label: "Eyebrow, mobile (320px)",
+        min: 9,
+        max: 18,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--eyebrow-size-max",
+        label: "Eyebrow, desktop (1440px)",
+        min: 9,
+        max: 18,
+        step: 1,
+      },
+    ],
+    beyond:
+      "Set each style in px at the smallest screen (320px) and the largest (1440px); it scales fluidly in between (the clamp() maths is generated in tokens.css).",
+  },
+  {
+    group: "Spacing & layout",
+    controls: [
+      {
+        type: "px",
+        token: "--section-padding-min",
+        label: "Section padding, mobile",
+        min: 16,
+        max: 160,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--section-padding-max",
+        label: "Section padding, desktop",
+        min: 16,
+        max: 240,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--card-padding-min",
+        label: "Card padding, mobile",
+        min: 8,
+        max: 64,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--card-padding-max",
+        label: "Card padding, desktop",
+        min: 8,
+        max: 96,
+        step: 1,
+      },
+      {
+        type: "px",
+        token: "--fluid-max",
+        label: "Container max width",
+        min: 960,
+        max: 1920,
+        step: 10,
+      },
+      {
+        type: "length",
+        token: "--container-gutter",
+        label: "Container side gutter",
+        unit: "vw",
+        min: 2,
+        max: 10,
+        step: 0.5,
+      },
+      {
+        type: "length",
+        token: ["--margin-xs"],
+        label: "Margin XS",
+        unit: "em",
+        min: 0,
+        max: 2,
+        step: 0.125,
+      },
+      {
+        type: "length",
+        token: ["--margin-sm"],
+        label: "Margin SM",
+        unit: "em",
+        min: 0,
+        max: 3,
+        step: 0.125,
+      },
+      {
+        type: "length",
+        token: ["--margin-md"],
+        label: "Margin MD",
+        unit: "em",
+        min: 0,
+        max: 4,
+        step: 0.125,
+      },
+      {
+        type: "length",
+        token: ["--margin-lg"],
+        label: "Margin LG",
+        unit: "em",
+        min: 0,
+        max: 6,
+        step: 0.25,
+      },
+      {
+        type: "length",
+        token: "--grid-gap-button",
+        label: "Gap between buttons",
+        unit: "rem",
+        min: 0,
+        max: 3,
+        step: 0.125,
+      },
+    ],
+    beyond:
+      "Container max width is also the screen width where fluid sizes stop growing. Grid gaps are fixed values in tokens.css. A named spacing scale (space-1…space-8) and rules like heading-to-text gap are the next step: ask your agent.",
+  },
+  {
+    group: "Components: buttons",
     controls: [
       {
         type: "radius",
@@ -185,33 +481,19 @@ export const details: DetailGroup[] = [
       "Shadows, gradients, icon animations, or a new variant (cc-ghost, cc-large…) are better written in components.css. Ask your agent.",
   },
   {
-    group: "Focus",
+    group: "Components: cards",
     controls: [
-      { type: "ref", token: "--focus-color", label: "Color", theme: true },
       {
-        type: "length",
-        token: "--focus-width",
-        label: "Width",
-        unit: "px",
-        min: 1,
-        max: 4,
-        step: 1,
-      },
-      {
-        type: "length",
-        token: "--focus-offset",
-        label: "Offset",
-        unit: "px",
-        min: 0,
-        max: 6,
-        step: 1,
+        type: "radius",
+        token: "--card-border-radius",
+        label: "Radius",
+        full: "1.25rem",
       },
     ],
-    beyond:
-      "The ring is shared by every focusable component. Per-component focus styles belong in components.css.",
+    beyond: "Card padding is under Spacing & layout.",
   },
   {
-    group: "Inputs",
+    group: "Components: inputs",
     controls: [
       {
         type: "radius",
@@ -244,19 +526,33 @@ export const details: DetailGroup[] = [
       "Floating-label behavior, validation states, and custom selects are component work. Ask your agent.",
   },
   {
-    group: "Cards",
+    group: "Components: focus",
     controls: [
+      { type: "ref", token: "--focus-color", label: "Color", theme: true },
       {
-        type: "radius",
-        token: "--card-border-radius",
-        label: "Radius",
-        full: "1.25rem",
+        type: "length",
+        token: "--focus-width",
+        label: "Width",
+        unit: "px",
+        min: 1,
+        max: 4,
+        step: 1,
+      },
+      {
+        type: "length",
+        token: "--focus-offset",
+        label: "Offset",
+        unit: "px",
+        min: 0,
+        max: 6,
+        step: 1,
       },
     ],
-    beyond: "Card padding follows Density in Expression.",
+    beyond:
+      "The ring is shared by every focusable component. Per-component focus styles belong in components.css.",
   },
   {
-    group: "Icons",
+    group: "Components: icons",
     controls: [{ type: "dial", name: "iconWeight" }],
     beyond:
       "Icons are Phosphor, inlined at build time. A custom icon set is a change to Icon.astro: ask your agent.",

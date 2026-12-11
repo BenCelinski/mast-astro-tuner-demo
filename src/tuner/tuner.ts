@@ -269,6 +269,9 @@ function init({
     const linked = el.querySelector<HTMLInputElement>("[data-linked]");
     if (linked?.checked)
       return `calc(${el.dataset.full} * var(--dial-softness))`;
+    // px controls store a unitless rem number (px / scale).
+    const scale = Number(el.dataset.scale);
+    if (scale) return String(Number((Number(range.value) / scale).toFixed(4)));
     return `${Number(range.value)}${el.dataset.unit ?? ""}`;
   }
 
@@ -319,6 +322,13 @@ function init({
           : parseFloat(value);
       range.value = String(rem);
       output.textContent = `${Number(rem.toFixed(2))}rem`;
+      return;
+    }
+    const scale = Number(el.dataset.scale);
+    if (scale) {
+      const px = Math.round(parseFloat(value) * scale);
+      range.value = String(px);
+      output.textContent = `${px}px`;
       return;
     }
     range.value = String(parseFloat(value));

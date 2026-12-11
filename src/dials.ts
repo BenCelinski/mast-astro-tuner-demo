@@ -76,7 +76,7 @@ export const dials = defineDials({
     min: 0,
     max: 1,
     step: 0.05,
-    value: 0.4,
+    value: 1,
     affects: [
       "--button-border-radius",
       "--card-border-radius",
@@ -131,7 +131,7 @@ export const dials = defineDials({
       mixed: "Centered intros and calls to action, left-aligned body content.",
       center: "Symmetry reads calm and ceremonial; best with short copy.",
     },
-    value: "mixed",
+    value: "left",
   },
   composition: {
     kind: "choice",
@@ -160,7 +160,7 @@ export const dials = defineDials({
       balanced: "Comfortable measures and the default rhythm.",
       generous: "Narrow measures and extra space. Every element is placed.",
     },
-    value: "balanced",
+    value: "condensed",
   },
   headingLevels: {
     kind: "token",
