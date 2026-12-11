@@ -205,9 +205,9 @@
   --button-line-height: 1.3em;
   --button-weight: 400;
   --button-spacing: 0em;
-  --button-bg: var(--theme-accent);
+  --button-bg: var(--color-medium-dark-gray-green);
   --button-text: var(--color-white);
-  --button-bg-hover: var(--theme-accent-dark);
+  --button-bg-hover: var(--color-dark-gray-green);
   --button-secondary-border: var(--theme-accent);
 
   --card-border-radius: 0.3125rem;
