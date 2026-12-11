@@ -68,7 +68,11 @@ export type DetailControl =
       min: number;
       max: number;
       step: number;
+      /** Store as `<px/16>rem` instead of a unitless number. */
+      suffix?: "rem";
     }
+  /** A spacing rule: picks one step of the --space-* scale. */
+  | { type: "step"; token: string; label: string }
   /** A choice dial from src/dials.ts that belongs to this phase. */
   | { type: "dial"; name: string };
 
@@ -327,7 +331,110 @@ export const details: DetailGroup[] = [
       "Set each style in px at the smallest screen (320px) and the largest (1440px); it scales fluidly in between (the clamp() maths is generated in tokens.css).",
   },
   {
-    group: "Spacing & layout",
+    group: "Spacing scale",
+    controls: [
+      {
+        type: "px",
+        token: "--space-1",
+        label: "space-1",
+        min: 0,
+        max: 16,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-2",
+        label: "space-2",
+        min: 0,
+        max: 24,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-3",
+        label: "space-3",
+        min: 4,
+        max: 32,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-4",
+        label: "space-4",
+        min: 4,
+        max: 40,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-5",
+        label: "space-5",
+        min: 8,
+        max: 56,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-6",
+        label: "space-6",
+        min: 8,
+        max: 72,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-7",
+        label: "space-7",
+        min: 16,
+        max: 96,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-8",
+        label: "space-8",
+        min: 24,
+        max: 128,
+        step: 1,
+        suffix: "rem",
+      },
+      {
+        type: "px",
+        token: "--space-9",
+        label: "space-9",
+        min: 32,
+        max: 200,
+        step: 1,
+        suffix: "rem",
+      },
+    ],
+    beyond:
+      "The only raw spacing values in the system. Rules, grid gaps and margin utilities (u-mt-*, u-mb-*) all pick a step from here, so changing a step moves everything that uses it.",
+  },
+  {
+    group: "Spacing rules",
+    controls: [
+      { type: "step", token: "--gap-eyebrow-heading", label: "Eyebrow → heading" },
+      { type: "step", token: "--gap-heading-text", label: "Heading → text" },
+      { type: "step", token: "--gap-text-text", label: "Text → text" },
+      { type: "step", token: "--gap-text-buttons", label: "Text → buttons, intro → content" },
+      { type: "step", token: "--gap-buttons", label: "Between buttons" },
+      { type: "step", token: "--grid-gap-main", label: "Grid gap, main" },
+      { type: "step", token: "--grid-gap-md", label: "Grid gap, medium" },
+      { type: "step", token: "--grid-gap-sm", label: "Grid gap, small" },
+    ],
+    beyond:
+      "Each rule picks a step from the scale. Text → buttons is also the gap a medium Spacer leaves. A new rule (say, card → card) is a token in tokens.css: ask your agent.",
+  },
+  {
+    group: "Layout",
     controls: [
       {
         type: "px",
@@ -378,54 +485,9 @@ export const details: DetailGroup[] = [
         max: 10,
         step: 0.5,
       },
-      {
-        type: "length",
-        token: ["--margin-xs"],
-        label: "Margin XS",
-        unit: "em",
-        min: 0,
-        max: 2,
-        step: 0.125,
-      },
-      {
-        type: "length",
-        token: ["--margin-sm"],
-        label: "Margin SM",
-        unit: "em",
-        min: 0,
-        max: 3,
-        step: 0.125,
-      },
-      {
-        type: "length",
-        token: ["--margin-md"],
-        label: "Margin MD",
-        unit: "em",
-        min: 0,
-        max: 4,
-        step: 0.125,
-      },
-      {
-        type: "length",
-        token: ["--margin-lg"],
-        label: "Margin LG",
-        unit: "em",
-        min: 0,
-        max: 6,
-        step: 0.25,
-      },
-      {
-        type: "length",
-        token: "--grid-gap-button",
-        label: "Gap between buttons",
-        unit: "rem",
-        min: 0,
-        max: 3,
-        step: 0.125,
-      },
     ],
     beyond:
-      "Container max width is also the screen width where fluid sizes stop growing. Grid gaps are fixed values in tokens.css. A named spacing scale (space-1…space-8) and rules like heading-to-text gap are the next step: ask your agent.",
+      "Section and card padding are fluid between the mobile and desktop values. Container max width is also the screen width where fluid sizes stop growing.",
   },
   {
     group: "Components: buttons",

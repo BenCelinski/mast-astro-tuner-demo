@@ -80,7 +80,7 @@
   --h1-weight: 500;
   --h1-line-height: 1;
   --h1-spacing: -0.02em;
-  --h1-margin: 0.2em;
+  --h1-margin: var(--gap-heading-text);
 
   /* H2 */
   --h2-size-min: 1.5364;
@@ -88,7 +88,7 @@
   --h2-weight: 500;
   --h2-line-height: 1.1;
   --h2-spacing: -0.02em;
-  --h2-margin: 0.2em;
+  --h2-margin: var(--gap-heading-text);
 
   /* H3 */
   --h3-size-min: 1.2144;
@@ -96,7 +96,7 @@
   --h3-weight: 500;
   --h3-line-height: 1.2;
   --h3-spacing: 0em;
-  --h3-margin: 0.3em;
+  --h3-margin: var(--gap-heading-text);
 
   /* H4 */
   --h4-size-min: 1.0856;
@@ -104,7 +104,7 @@
   --h4-weight: 500;
   --h4-line-height: 1.4;
   --h4-spacing: 0em;
-  --h4-margin: 0.4em;
+  --h4-margin: var(--gap-heading-text);
 
   /* H5 */
   --h5-size-min: 1.0856;
@@ -112,7 +112,7 @@
   --h5-weight: 500;
   --h5-line-height: 1.4;
   --h5-spacing: 0em;
-  --h5-margin: 0.5em;
+  --h5-margin: var(--gap-heading-text);
 
   /* H6 */
   --h6-size-min: 1.0856;
@@ -120,7 +120,7 @@
   --h6-weight: 500;
   --h6-line-height: 1.4;
   --h6-spacing: 0em;
-  --h6-margin: 0.6em;
+  --h6-margin: var(--gap-heading-text);
 
   /* Paragraph XL */
   --paragraph-xl-size-min: 0.828;
@@ -138,7 +138,7 @@
   --paragraph-weight: 400;
   --paragraph-line-height: 1.6;
   --paragraph-spacing: 0em;
-  --paragraph-margin: 1em;
+  --paragraph-margin: var(--gap-text-text);
 
   /* Paragraph SM */
   --paragraph-sm-size-min: 0.7636;
@@ -151,18 +151,37 @@
   --eyebrow-weight: 500;
   --eyebrow-line-height: 1.2;
   --eyebrow-spacing: 0.1em;
-  --eyebrow-margin: 1.5em;
+  --eyebrow-margin: var(--gap-eyebrow-heading);
+
+  /* ---- Spacing scale: the only raw spacing values ----
+     Everything below picks a step from here. Edit in the tuner (px). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- Spacing rules: each one picks a step, never a raw number ---- */
+  --gap-eyebrow-heading: var(--space-4);
+  --gap-heading-text: var(--space-3);
+  --gap-text-text: var(--space-4);
+  --gap-text-buttons: var(--space-6);
+  --gap-buttons: var(--space-4);
 
   /* ---- Layout ---- */
   --grid-columns: 12;
-  --grid-gap-main: 1.5rem;
-  --grid-gap-md: 0.9rem;
-  --grid-gap-sm: 0.3rem;
-  --grid-gap-button: 1rem;
-  --margin-xs: 0.5em;
-  --margin-sm: 1em;
-  --margin-md: 2em;
-  --margin-lg: 3em;
+  --grid-gap-main: var(--space-5);
+  --grid-gap-md: var(--space-4);
+  --grid-gap-sm: var(--space-2);
+  --grid-gap-button: var(--gap-buttons);
+  --margin-xs: var(--space-2);
+  --margin-sm: var(--space-4);
+  --margin-md: var(--space-6);
+  --margin-lg: var(--space-7);
   --container-gutter: 6vw;
   --container-max-width: calc(var(--fluid-max) * 1rem);
 

@@ -790,8 +790,9 @@
   height: var(--grid-gap-sm);
 }
 
+/* md is the "text → buttons / intro → content" gap rule. */
 .spacer-component.cc-md {
-  height: var(--grid-gap-md);
+  height: var(--gap-text-buttons);
 }
 
 .spacer-component.cc-lg {

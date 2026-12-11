@@ -93,6 +93,14 @@ const entries = Object.entries(dials) as [string, Dial][];
 const expressionDials = entries.filter(([, d]) => d.phase !== "details");
 const expressionGroups = [...new Set(expressionDials.map(([, d]) => d.group))];
 
+/** The --space-* steps, offered by every spacing rule. */
+const spaceSteps = Object.keys(tokens)
+  .filter((t) => /^--space-\d+$/.test(t))
+  .map((t) => ({
+    label: `${t.slice(2)} (${Math.round(parseFloat(tokens[t]) * 16)}px)`,
+    value: `var(${t})`,
+  }));
+
 const fontOptions = [
   { label: "Primary font", value: "var(--font-primary)" },
   ...FONT_STACKS,
@@ -373,6 +381,22 @@ const data = {
                             </button>
                           </div>
                         );
+                      if (c.type === "step")
+                        return (
+                          <div class="tuner_row">
+                            <label for={`token${c.token}`}>{c.label}</label>
+                            <select
+                              id={`token${c.token}`}
+                              class="tuner_select"
+                              data-control="select"
+                              data-tokens={c.token}
+                            >
+                              {spaceSteps.map((o) => (
+                                <option value={o.value}>{o.label}</option>
+                              ))}
+                            </select>
+                          </div>
+                        );
                       if (c.type === "font")
                         return (
                           <div class="tuner_row">
@@ -427,6 +451,7 @@ const data = {
                           data-unit={range.unit}
                           data-full={isRadius ? c.full : undefined}
                           data-scale={isPx ? "16" : undefined}
+                          data-suffix={c.type === "px" ? c.suffix : undefined}
                         >
                           <div class="tuner_dial-head">
                             <label for={id}>{c.label}</label>

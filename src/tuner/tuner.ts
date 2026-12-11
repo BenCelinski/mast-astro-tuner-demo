@@ -271,7 +271,8 @@ function init({
       return `calc(${el.dataset.full} * var(--dial-softness))`;
     // px controls store a unitless rem number (px / scale).
     const scale = Number(el.dataset.scale);
-    if (scale) return String(Number((Number(range.value) / scale).toFixed(4)));
+    if (scale)
+      return `${Number((Number(range.value) / scale).toFixed(4))}${el.dataset.suffix ?? ""}`;
     return `${Number(range.value)}${el.dataset.unit ?? ""}`;
   }
 
