@@ -109,6 +109,11 @@ export const details: DetailGroup[] = [
       { type: "pair", token: "--theme-background", label: "Background" },
       { type: "pair", token: "--theme-text", label: "Text" },
       { type: "pair", token: "--theme-border", label: "Border" },
+      {
+        type: "pair",
+        token: "--theme-background-alt",
+        label: "Alt section background",
+      },
       { type: "pair", token: "--theme-accent", label: "Accent" },
       { type: "pair", token: "--theme-accent-dark", label: "Accent, darker" },
     ],

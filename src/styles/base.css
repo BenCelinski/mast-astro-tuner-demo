@@ -55,6 +55,7 @@ h1,
   margin-top: 0;
   margin-bottom: var(--h1-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h1-size);
   line-height: var(--h1-line-height);
   font-weight: var(--h1-weight);
@@ -66,6 +67,7 @@ h2,
   margin-top: 0;
   margin-bottom: var(--h2-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h2-size);
   line-height: var(--h2-line-height);
   font-weight: var(--h2-weight);
@@ -77,6 +79,7 @@ h3,
   margin-top: 0;
   margin-bottom: var(--h3-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h3-size);
   line-height: var(--h3-line-height);
   font-weight: var(--h3-weight);
@@ -88,6 +91,7 @@ h4,
   margin-top: 0;
   margin-bottom: var(--h4-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h4-size);
   line-height: var(--h4-line-height);
   font-weight: var(--h4-weight);
@@ -99,6 +103,7 @@ h5,
   margin-top: 0;
   margin-bottom: var(--h5-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h5-size);
   line-height: var(--h5-line-height);
   font-weight: var(--h5-weight);
@@ -110,6 +115,7 @@ h6,
   margin-top: 0;
   margin-bottom: var(--h6-margin);
   font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
   font-size: var(--h6-size);
   line-height: var(--h6-line-height);
   font-weight: var(--h6-weight);

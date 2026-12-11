@@ -28,10 +28,7 @@
 /* Alternate (secondary) section theme. */
 .section.cc-alt,
 .nav.cc-alt {
-  --theme-background: light-dark(
-    var(--color-light-gray),
-    var(--color-dark-gray)
-  );
+  --theme-background: var(--theme-background-alt);
 }
 
 .section.cc-footer {

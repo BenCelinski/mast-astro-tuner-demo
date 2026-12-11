@@ -54,11 +54,16 @@
   --theme-accent: light-dark(var(--color-dark-gray-green), var(--color-accent-yellow));
   --theme-accent-dark: light-dark(var(--color-accent-yellow), var(--color-medium-dark-gray-green));
   --theme-border: light-dark(var(--color-medium-gray-green), var(--color-medium-dark-gray-green));
+  --theme-background-alt: light-dark(var(--color-light-gray), var(--color-dark-gray));
+
+  /* Which brand aesthetic (src/tuner/brands.ts) these values follow. */
+  --brand-aesthetic: none;
 
   /* ---- Fonts ---- */
   --font-primary: "General Sans", Arial, sans-serif;
   --font-heading: var(--font-primary);
   --font-body: var(--font-primary);
+  --heading-transform: none;
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);

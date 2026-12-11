@@ -21,11 +21,12 @@ import BaseHead from "@/components/BaseHead.astro";
 import Icon from "@/components/Icon.astro";
 import { dials, presets, dialVar, getChoices, type Dial } from "@/dials.ts";
 import { details, FONT_STACKS, THEME_REFS } from "./details.ts";
+import { brands } from "./brands.ts";
 import { readTokens, TOKENS_FILE } from "./tokens.mjs";
 import { trainingPages, readFeedback } from "./integration.mjs";
 import "./tuner.css";
 
-type PhaseId = "details" | "expression" | "training";
+type PhaseId = "details" | "brand" | "expression" | "training";
 
 /**
  * Show the Expression phase (the dials in src/dials.ts)? Off: the tab is
@@ -54,6 +55,18 @@ const allPhases: {
     pages: [
       { label: "Base styles", path: "/tuner/base-styles", mobile: false },
       { label: "Home", path: "/examples/home" },
+    ],
+  },
+  {
+    id: "brand",
+    label: "Brand",
+    intro:
+      "Try a brand aesthetic on two pages. Each one applies its colours, type and spacing live; Save writes them to tokens.css like Details does, and Reset takes them back.",
+    beyond:
+      "These are archetypes with illustrative colours, not a client's brand. After picking one, put the real colours and fonts in Details. Layout changes per aesthetic come later. New aesthetics are entries in src/tuner/brands.ts.",
+    pages: [
+      { label: "Home", path: "/examples/home" },
+      { label: "About", path: "/examples/about" },
     ],
   },
   {
@@ -135,6 +148,7 @@ const colorOptions = [
 ];
 
 const data = {
+  brands,
   colorOptions,
   dials,
   presets,
@@ -493,6 +507,42 @@ const data = {
                     <p class="tuner_beyond">{group.beyond}</p>
                   </section>
                 ))}
+
+              {phase.id === "brand" && (
+                <section class="tuner_group">
+                  <h2 class="h6 tuner_group-title">Brand aesthetics</h2>
+                  <div class="tuner_brands" role="radiogroup" aria-label="Brand aesthetic">
+                    {brands.map((b) => (
+                      <button
+                        type="button"
+                        role="radio"
+                        class="tuner_brand"
+                        aria-checked={tokens["--brand-aesthetic"] === b.id ? "true" : "false"}
+                        data-brand={b.id}
+                      >
+                        <span class="tuner_brand-name">{b.name}</span>
+                        <span class="tuner_brand-feeling">{b.feeling}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {brands.map((b) => (
+                    <div
+                      class="tuner_brand-rules"
+                      data-brand-rules={b.id}
+                      hidden={tokens["--brand-aesthetic"] !== b.id}
+                    >
+                      <p class="tuner_hint">
+                        <strong>Use for:</strong> {b.useFor}
+                      </p>
+                      <ul>
+                        {b.rules.map((r) => (
+                          <li>{r}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )}
 
               {phase.id === "expression" &&
                 expressionGroups.map((group) => (

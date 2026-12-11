@@ -15,7 +15,12 @@
 import type { Dial } from "@/dials.ts";
 
 type Value = string | number;
-type Phase = "details" | "expression" | "training";
+type Phase = "details" | "brand" | "expression" | "training";
+
+interface Brand {
+  id: string;
+  tokens: Record<string, string>;
+}
 type Verdict = "keep" | "refine" | "avoid";
 
 interface Comment {
@@ -43,6 +48,7 @@ interface ColorOption {
 }
 
 interface Data {
+  brands: Brand[];
   colorOptions: ColorOption[];
   dials: Record<string, Dial>;
   presets: Record<
@@ -59,6 +65,7 @@ const dataEl = document.getElementById("tuner-data");
 if (dataEl) init(JSON.parse(dataEl.textContent ?? "{}") as Data);
 
 function init({
+  brands,
   colorOptions,
   dials,
   presets,
@@ -502,7 +509,9 @@ function init({
     statusEl.textContent =
       message ??
       (names.length
-        ? `Unsaved: ${names.join(", ")}`
+        ? names.length > 6
+          ? `Unsaved: ${names.length} changes`
+          : `Unsaved: ${names.join(", ")}`
         : "Saved to tokens.css and dials.ts");
   }
 
@@ -592,6 +601,36 @@ function init({
       return null;
     }
   }
+
+  // ---- Brand aesthetics ----------------------------------------------
+
+  const brandButtons = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-brand]"),
+  ];
+  function syncBrand() {
+    const current = tokenState["--brand-aesthetic"];
+    for (const b of brandButtons)
+      b.setAttribute("aria-checked", String(b.dataset.brand === current));
+    for (const el of document.querySelectorAll<HTMLElement>(
+      "[data-brand-rules]",
+    ))
+      el.hidden = el.dataset.brandRules !== current;
+  }
+  for (const button of brandButtons)
+    button.addEventListener("click", () => {
+      const brand = brands.find((b) => b.id === button.dataset.brand);
+      if (!brand) return;
+      for (const [token, value] of Object.entries(brand.tokens)) {
+        if (token.startsWith("--color-") && !(token in tokenState))
+          addColor(token, value);
+        tokenState[token] = value;
+      }
+      syncTokenControls();
+      applyAll();
+      syncBrand();
+      updateStatus();
+    });
+  resetBtn.addEventListener("click", syncBrand);
 
   // ---- Phone sheet -----------------------------------------------------
 
@@ -983,6 +1022,7 @@ function init({
   const fresh = () => ({ x: 0, y: 0, scale: 0.2, fitted: false });
   const views: Record<Phase, ReturnType<typeof fresh>> = {
     details: fresh(),
+    brand: fresh(),
     expression: fresh(),
     training: fresh(),
   };
@@ -1145,7 +1185,12 @@ function init({
     if (stored?.views) {
       for (const key of Object.keys(views) as Phase[])
         if (stored.views[key]) Object.assign(views[key], stored.views[key]);
-      if (stored.phase in views) phase = stored.phase;
+      // A phase whose tab is hidden (Expression) can't be restored.
+      if (
+        stored.phase in views &&
+        document.querySelector(`[data-phase-tab="${stored.phase}"]`)
+      )
+        phase = stored.phase;
       mobileToggle.checked = stored.mobile !== false;
       root.classList.toggle("is-desktop-only", !mobileToggle.checked);
     }
